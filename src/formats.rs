@@ -351,7 +351,7 @@ fn load_thex(data: &str) -> Result<Vec<Record>> {
             ));
         }
         let address_end = 6 + address_len;
-        if body.len() < address_end || !(body.len() - address_end).is_multiple_of(2) {
+        if body.len() < address_end || (body.len() - address_end) % 2 != 0 {
             return Err(format!(
                 "invalid Tektronix HEX data at line {}",
                 line_no + 1
